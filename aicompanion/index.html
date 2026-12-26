@@ -86,6 +86,7 @@
 
   <footer>
     <a id="privacy" href="privacy.html#en" data-t="privacy">Privacy Policy</a>
+    <a id="terms" href="terms.html#en" data-t="terms">Terms of Use</a>
     <a href="mailto:dugakrab@gmail.com" data-t="contact">Contact</a>
     <div style="margin-top:10px">© 2026 Juri Arunurm · Estonia</div>
   </footer>
@@ -127,13 +128,17 @@ nl:{tag:"Je AI-vrienden — praat met ze met je stem",intro:"Nova, Beep, Tim en 
 el:{tag:"Οι φίλοι σου με ΤΝ — μίλα τους με τη φωνή σου",intro:"Η Νόβα, ο Μπιπ, ο Τιμ και η Μούρκα είναι φίλοι με τους οποίους μπορείς πραγματικά να μιλήσεις. Απλώς μίλα — απαντούν με τη δική τους φωνή, σε θυμούνται και χαίρονται πάντα να σε βλέπουν.",f1:"Μίλα με τη φωνή σου — όπως με έναν αληθινό φίλο",f2:"Ξύσε μια κάρτα — ποιος κρύβεται;",f3:"Παίξτε μαζί ποδόσφαιρο και μπάσκετ",f4:"Ντύσε τους φίλους σου και άλλαξε χρώματα",f5:"Η φιλία μεγαλώνει κάθε μέρα",f6:"Ο αληθινός έναστρος ουρανός στο τηλεσκόπιο του Τιμ",f7:"27 γλώσσες",shots:"Στιγμιότυπα οθόνης",soon:"Σύντομα στο Google Play",privacy:"Πολιτική απορρήτου",contact:"Επικοινωνία",lang:"Γλώσσα"},
 bg:{tag:"Твоите приятели с ИИ — говори с тях с глас",intro:"Нова, Бип, Тим и Мурка са приятели, с които наистина можеш да си говориш. Просто говори — отговарят със собствен глас, помнят те и винаги се радват да те видят.",f1:"Говори с глас — като с истински приятел",f2:"Изстържи карта — кой е вътре?",f3:"Играйте заедно футбол и баскетбол",f4:"Обличай приятелите си и сменяй цветовете",f5:"Приятелството расте всеки ден",f6:"Истинското звездно небе в телескопа на Тим",f7:"27 езика",shots:"Екранни снимки",soon:"Скоро в Google Play",privacy:"Политика за поверителност",contact:"Контакт",lang:"Език"}
 };
+const TERMS = {en:"Terms of Use",ru:"Условия использования",et:"Kasutustingimused",uk:"Умови використання",de:"Nutzungsbedingungen",pl:"Warunki korzystania",es:"Condiciones de uso",fr:"Conditions d'utilisation",pt:"Termos de utilização",tr:"Kullanım Koşulları",ja:"利用規約",zh:"使用条款",lv:"Lietošanas noteikumi",lt:"Naudojimo sąlygos",it:"Condizioni d'uso",hi:"उपयोग की शर्तें",ko:"이용 약관",id:"Ketentuan Penggunaan",vi:"Điều khoản sử dụng",th:"ข้อกำหนดการใช้งาน",ro:"Condiții de utilizare",cs:"Podmínky používání",hu:"Felhasználási feltételek",sv:"Användarvillkor",nl:"Gebruiksvoorwaarden",el:"Όροι χρήσης",bg:"Условия за ползване"};
 const sel = document.getElementById("lang");
 for (const [code, name] of LANGS) { const o = document.createElement("option"); o.value = code; o.textContent = name; sel.appendChild(o); }
 function apply(code) {
   const t = T[code] || T.en;
   document.documentElement.lang = code;
   document.querySelectorAll("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (v) el.textContent = v; });
-  document.getElementById("privacy").href = "privacy.html#" + (code === "ru" || code === "et" ? code : "en");
+  const doc = (code === "ru" || code === "et" ? code : "en");
+  document.getElementById("privacy").href = "privacy.html#" + doc;
+  document.getElementById("terms").href = "terms.html#" + doc;
+  const tt = TERMS[code] || TERMS.en; document.getElementById("terms").textContent = tt;
   sel.value = code;
   try { localStorage.setItem("lang", code); } catch (e) {}
 }
