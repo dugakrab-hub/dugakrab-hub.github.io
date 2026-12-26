@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Companion — talk with Nova, Beep, Tim and Murka</title>
+<meta name="description" content="AI Companion — talk by voice with AI friends Nova, Beep, Tim and Murka. Scratch cards, play games, grow your friendship. Android app.">
+<meta property="og:title" content="AI Companion">
+<meta property="og:description" content="Talk by voice with AI friends Nova, Beep, Tim and Murka.">
+<meta property="og:image" content="https://dugakrab-hub.github.io/aicompanion/img/banner.jpg">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root { --bg: #070a24; --panel: rgba(20, 26, 70, 0.72); --line: rgba(110, 170, 255, 0.35); --ink: #eef3ff; --soft: #aab6e8; --cyan: #6ff0ff; --violet: #b06bff; --gold: #ffd36a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; overflow-x: hidden; color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         background: radial-gradient(1200px 700px at 80% -10%, #2a1a6e 0%, transparent 60%),
+                     radial-gradient(900px 600px at -10% 30%, #0f3a7a 0%, transparent 55%), var(--bg); min-height: 100vh; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .55;
+         background-image: radial-gradient(1.2px 1.2px at 20% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 70% 80%, #cfe 50%, transparent 51%),
+                           radial-gradient(1.4px 1.4px at 40% 70%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 85% 20%, #fff 50%, transparent 51%),
+                           radial-gradient(1px 1px at 10% 85%, #dff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 55% 15%, #fff 50%, transparent 51%);
+         background-size: 340px 340px; }
+  .wrap { position: relative; max-width: 1040px; margin: 0 auto; padding: 18px 18px 56px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.15em; letter-spacing: .5px; }
+  .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 18px rgba(111, 240, 255, .45); }
+  select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .95em; cursor: pointer; }
+  .hero { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 0 40px rgba(111, 240, 255, .25), 0 0 80px rgba(176, 107, 255, .18); }
+  .hero img { display: block; width: 100%; height: auto; }
+  h1 { font-size: 2.1em; line-height: 1.2; margin: 28px 0 8px; text-align: center;
+       background: linear-gradient(90deg, var(--cyan), #8fb6ff, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro { max-width: 720px; margin: 0 auto 26px; text-align: center; color: var(--soft); font-size: 1.08em; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px; margin: 0 0 34px; padding: 0; list-style: none; }
+  .features li { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; backdrop-filter: blur(4px); }
+  .features .ic { flex: 0 0 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 22px;
+                  background: linear-gradient(135deg, rgba(111, 240, 255, .25), rgba(176, 107, 255, .25)); }
+  h2 { text-align: center; font-size: 1.35em; margin: 8px 0 14px; color: var(--cyan); }
+  .shots { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 4px 18px; -webkit-overflow-scrolling: touch; }
+  .shots img { flex: 0 0 auto; width: 230px; height: auto; border-radius: 18px; scroll-snap-align: center; border: 1px solid var(--line);
+               box-shadow: 0 8px 26px rgba(0, 0, 0, .45), 0 0 18px rgba(111, 240, 255, .18); }
+  .shots::-webkit-scrollbar { height: 8px; } .shots::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+  .cta { text-align: center; margin: 30px 0 10px; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 800; letter-spacing: .3px;
+           color: #071030; background: linear-gradient(90deg, var(--gold), #ffb347); box-shadow: 0 0 24px rgba(255, 211, 106, .45); }
+  .badge svg { width: 22px; height: 22px; }
+  footer { margin-top: 40px; text-align: center; color: var(--soft); font-size: .92em; }
+  footer a { color: var(--cyan); margin: 0 10px; }
+  @media (max-width: 560px) { h1 { font-size: 1.6em; } .shots img { width: 64vw; } body { font-size: 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="img/icon.png" alt="">AI Companion</div>
+    <label><span class="sr" style="position:absolute;left:-9999px" data-t="lang">Language</span>
+      <select id="lang" aria-label="Language"></select></label>
+  </header>
+
+  <div class="hero"><img src="img/banner.jpg" alt="AI Companion — Nova, Beep, Tim and Murka" width="1024" height="500"></div>
+
+  <h1 data-t="tag">Your AI friends — talk to them by voice</h1>
+  <p class="intro" data-t="intro">Nova, Beep, Tim and Murka are friends you can really talk to. Just speak — they answer in their own voices, remember you and are always glad to see you.</p>
+
+  <ul class="features">
+    <li><span class="ic">🎙️</span><span data-t="f1">Talk by voice — like with a real friend</span></li>
+    <li><span class="ic">🎴</span><span data-t="f2">Scratch a card — who's in there?</span></li>
+    <li><span class="ic">⚽</span><span data-t="f3">Play football and basketball together</span></li>
+    <li><span class="ic">👗</span><span data-t="f4">Dress your friends up and change colors</span></li>
+    <li><span class="ic">💛</span><span data-t="f5">Watch your friendship grow every day</span></li>
+    <li><span class="ic">🔭</span><span data-t="f6">See the real starry sky in Tim's telescope</span></li>
+    <li><span class="ic">🌍</span><span data-t="f7">27 languages</span></li>
+  </ul>
+
+  <h2 data-t="shots">Screenshots</h2>
+  <div class="shots">
+    <img src="img/shot1.jpg" alt="" loading="lazy" width="540" height="960">
+    <img src="img/shot2.jpg" alt="" loading="lazy" width="540" height="960">
+    <img src="img/shot3.jpg" alt="" loading="lazy" width="540" height="960">
+    <img src="img/shot4.jpg" alt="" loading="lazy" width="540" height="960">
+    <img src="img/shot5.jpg" alt="" loading="lazy" width="540" height="960">
+    <img src="img/shot6.jpg" alt="" loading="lazy" width="540" height="960">
+  </div>
+
+  <div class="cta"><span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#071030" d="M4 2.8v18.4c0 .5.5.8.9.6l15.9-9.2c.4-.3.4-.9 0-1.2L4.9 2.2C4.5 2 4 2.3 4 2.8z"/></svg><span data-t="soon">Coming soon to Google Play</span></span></div>
+
+  <footer>
+    <a id="privacy" href="privacy.html#en" data-t="privacy">Privacy Policy</a>
+    <a href="mailto:dugakrab@gmail.com" data-t="contact">Contact</a>
+    <div style="margin-top:10px">© 2026 Juri Arunurm · Estonia</div>
+  </footer>
+</div>
+
+<script>
+const LANGS = [
+ ["ru","Русский"],["en","English"],["et","Eesti"],["uk","Українська"],["de","Deutsch"],["pl","Polski"],["es","Español"],["fr","Français"],
+ ["pt","Português"],["tr","Türkçe"],["ja","日本語"],["zh","中文"],["lv","Latviešu"],["lt","Lietuvių"],["it","Italiano"],["hi","हिन्दी"],
+ ["ko","한국어"],["id","Indonesia"],["vi","Tiếng Việt"],["th","ไทย"],["ro","Română"],["cs","Čeština"],["hu","Magyar"],["sv","Svenska"],
+ ["nl","Nederlands"],["el","Ελληνικά"],["bg","Български"]];
+// keys: tag, intro, f1..f7, shots, soon, privacy, contact, lang
+const T = {
+en:{tag:"Your AI friends — talk to them by voice",intro:"Nova, Beep, Tim and Murka are friends you can really talk to. Just speak — they answer in their own voices, remember you and are always glad to see you.",f1:"Talk by voice — like with a real friend",f2:"Scratch a card — who's in there?",f3:"Play football and basketball together",f4:"Dress your friends up and change colors",f5:"Watch your friendship grow every day",f6:"See the real starry sky in Tim's telescope",f7:"27 languages",shots:"Screenshots",soon:"Coming soon to Google Play",privacy:"Privacy Policy",contact:"Contact",lang:"Language"},
+ru:{tag:"Твои друзья с ИИ — говори с ними голосом",intro:"Нова, Бип, Тим и Мурка — друзья, с которыми можно по-настоящему поговорить. Просто скажи — они ответят своим голосом, запомнят тебя и всегда тебе рады.",f1:"Разговаривай голосом — как с живым другом",f2:"Сотри карточку — кто там?",f3:"Играйте вместе в футбол и баскетбол",f4:"Наряжай друзей и меняй цвета",f5:"Дружба растёт каждый день",f6:"Настоящее звёздное небо в телескопе Тима",f7:"27 языков",shots:"Скриншоты",soon:"Скоро в Google Play",privacy:"Политика конфиденциальности",contact:"Связаться",lang:"Язык"},
+et:{tag:"Sinu tehisintellektist sõbrad — räägi nendega häälega",intro:"Nova, Beep, Tim ja Murka on sõbrad, kellega saab päriselt rääkida. Lihtsalt räägi — nad vastavad oma häälega, mäletavad sind ja on sulle alati rõõmsad.",f1:"Räägi häälega — nagu päris sõbraga",f2:"Kraabi kaarti — kes seal on?",f3:"Mängige koos jalgpalli ja korvpalli",f4:"Riieta sõpru ja muuda värve",f5:"Sõprus kasvab iga päev",f6:"Päris tähistaevas Timi teleskoobis",f7:"27 keelt",shots:"Ekraanipildid",soon:"Varsti Google Plays",privacy:"Privaatsuspoliitika",contact:"Kontakt",lang:"Keel"},
+uk:{tag:"Твої друзі зі ШІ — говори з ними голосом",intro:"Нова, Біп, Тім і Мурка — друзі, з якими можна по-справжньому поговорити. Просто скажи — вони відповідять своїм голосом, запам'ятають тебе й завжди тобі раді.",f1:"Розмовляй голосом — як зі справжнім другом",f2:"Зітри картку — хто там?",f3:"Грайте разом у футбол і баскетбол",f4:"Вбирай друзів і змінюй кольори",f5:"Дружба зростає щодня",f6:"Справжнє зоряне небо в телескопі Тіма",f7:"27 мов",shots:"Скриншоти",soon:"Незабаром у Google Play",privacy:"Політика конфіденційності",contact:"Зв'язатися",lang:"Мова"},
+de:{tag:"Deine KI-Freunde — sprich mit ihnen per Stimme",intro:"Nova, Biep, Tim und Murka sind Freunde, mit denen du wirklich reden kannst. Sprich einfach — sie antworten mit eigener Stimme, erinnern sich an dich und freuen sich immer über dich.",f1:"Sprich per Stimme — wie mit einem echten Freund",f2:"Rubbel eine Karte frei — wer ist da drin?",f3:"Spielt zusammen Fußball und Basketball",f4:"Zieh deine Freunde an und ändere Farben",f5:"Eure Freundschaft wächst jeden Tag",f6:"Der echte Sternenhimmel in Tims Teleskop",f7:"27 Sprachen",shots:"Screenshots",soon:"Bald bei Google Play",privacy:"Datenschutzerklärung",contact:"Kontakt",lang:"Sprache"},
+pl:{tag:"Twoi przyjaciele z SI — rozmawiaj z nimi głosem",intro:"Nova, Bip, Tim i Murka to przyjaciele, z którymi naprawdę można porozmawiać. Po prostu mów — odpowiedzą własnym głosem, zapamiętają cię i zawsze się cieszą na twój widok.",f1:"Rozmawiaj głosem — jak z prawdziwym przyjacielem",f2:"Zdrap kartę — kto tam jest?",f3:"Grajcie razem w piłkę nożną i koszykówkę",f4:"Ubieraj przyjaciół i zmieniaj kolory",f5:"Przyjaźń rośnie każdego dnia",f6:"Prawdziwe gwiaździste niebo w lunecie Tima",f7:"27 języków",shots:"Zrzuty ekranu",soon:"Wkrótce w Google Play",privacy:"Polityka prywatności",contact:"Kontakt",lang:"Język"},
+es:{tag:"Tus amigos con IA — habla con ellos por voz",intro:"Nova, Bip, Tim y Murka son amigos con los que de verdad puedes hablar. Solo habla: te responden con su propia voz, te recuerdan y siempre se alegran de verte.",f1:"Habla por voz, como con un amigo de verdad",f2:"Rasca una carta: ¿quién habrá?",f3:"Jugad juntos al fútbol y al baloncesto",f4:"Viste a tus amigos y cambia los colores",f5:"La amistad crece cada día",f6:"El cielo estrellado real en el telescopio de Tim",f7:"27 idiomas",shots:"Capturas de pantalla",soon:"Próximamente en Google Play",privacy:"Política de privacidad",contact:"Contacto",lang:"Idioma"},
+fr:{tag:"Tes amis IA — parle-leur à voix haute",intro:"Nova, Bip, Tim et Murka sont des amis avec qui tu peux vraiment parler. Parle, tout simplement : ils répondent avec leur propre voix, se souviennent de toi et sont toujours contents de te voir.",f1:"Parle à voix haute, comme avec un vrai ami",f2:"Gratte une carte : qui se cache dessous ?",f3:"Jouez ensemble au foot et au basket",f4:"Habille tes amis et change les couleurs",f5:"Votre amitié grandit chaque jour",f6:"Le vrai ciel étoilé dans le télescope de Tim",f7:"27 langues",shots:"Captures d'écran",soon:"Bientôt sur Google Play",privacy:"Politique de confidentialité",contact:"Contact",lang:"Langue"},
+pt:{tag:"Os teus amigos com IA — fala com eles por voz",intro:"A Nova, o Bip, o Tim e a Murka são amigos com quem podes mesmo conversar. Basta falares: respondem com a sua própria voz, lembram-se de ti e ficam sempre contentes por te ver.",f1:"Fala por voz, como com um amigo verdadeiro",f2:"Raspa um cartão: quem está lá?",f3:"Joguem juntos futebol e basquetebol",f4:"Veste os teus amigos e muda as cores",f5:"A amizade cresce todos os dias",f6:"O verdadeiro céu estrelado no telescópio do Tim",f7:"27 idiomas",shots:"Capturas de ecrã",soon:"Em breve no Google Play",privacy:"Política de privacidade",contact:"Contacto",lang:"Idioma"},
+tr:{tag:"Yapay zekâ arkadaşların — onlarla sesli konuş",intro:"Nova, Bip, Tim ve Murka gerçekten konuşabileceğin arkadaşlar. Sadece konuş — kendi sesleriyle cevap verir, seni hatırlar ve seni gördüklerine hep sevinirler.",f1:"Sesli konuş — gerçek bir arkadaşla gibi",f2:"Bir kartı kazı — içinde kim var?",f3:"Birlikte futbol ve basketbol oynayın",f4:"Arkadaşlarını giydir ve renkleri değiştir",f5:"Dostluğunuz her gün büyür",f6:"Tim'in teleskobunda gerçek yıldızlı gökyüzü",f7:"27 dil",shots:"Ekran görüntüleri",soon:"Yakında Google Play'de",privacy:"Gizlilik Politikası",contact:"İletişim",lang:"Dil"},
+ja:{tag:"AIの友だちと、声でおしゃべり",intro:"ノバ、ビープ、ティム、ムルカは本当に話せる友だち。話しかけるだけで、自分の声で答えてくれて、あなたのことを覚えて、いつも会えるのを喜んでくれます。",f1:"本物の友だちみたいに声で話そう",f2:"カードをけずろう — 中にいるのは誰？",f3:"いっしょにサッカーとバスケ",f4:"友だちを着せかえて色を変えよう",f5:"なかよし度が毎日アップ",f6:"ティムの望遠鏡で本物の星空を",f7:"27の言語",shots:"スクリーンショット",soon:"Google Playに近日登場",privacy:"プライバシーポリシー",contact:"お問い合わせ",lang:"言語"},
+zh:{tag:"你的AI朋友——用声音和他们聊天",intro:"诺娃、哔普、蒂姆和穆尔卡是真正能聊天的朋友。只要开口，他们就会用自己的声音回答你、记住你，并且每次见到你都很开心。",f1:"用声音聊天——就像和真正的朋友一样",f2:"刮开卡片——里面是谁？",f3:"一起踢足球、打篮球",f4:"给朋友换装、换颜色",f5:"友谊每天都在增长",f6:"在蒂姆的望远镜里看真实的星空",f7:"27种语言",shots:"截图",soon:"即将登陆 Google Play",privacy:"隐私政策",contact:"联系我们",lang:"语言"},
+lv:{tag:"Tavi MI draugi — runā ar viņiem balsī",intro:"Nova, Bīps, Tims un Murka ir draugi, ar kuriem tiešām var parunāties. Vienkārši runā — viņi atbild ar savu balsi, atceras tevi un vienmēr priecājas tevi redzēt.",f1:"Runā balsī — kā ar īstu draugu",f2:"Nokasi kartīti — kas tur ir?",f3:"Spēlējiet kopā futbolu un basketbolu",f4:"Saģērb draugus un maini krāsas",f5:"Draudzība aug ar katru dienu",f6:"Īstas zvaigžņotas debesis Tima teleskopā",f7:"27 valodas",shots:"Ekrānuzņēmumi",soon:"Drīzumā Google Play",privacy:"Privātuma politika",contact:"Kontakti",lang:"Valoda"},
+lt:{tag:"Tavo DI draugai — kalbėk su jais balsu",intro:"Nova, Bipas, Timas ir Murka — draugai, su kuriais tikrai galima pasikalbėti. Tiesiog kalbėk — jie atsako savo balsu, prisimena tave ir visada džiaugiasi tave matydami.",f1:"Kalbėk balsu — kaip su tikru draugu",f2:"Nutrink kortelę — kas ten?",f3:"Žaiskite kartu futbolą ir krepšinį",f4:"Aprenk draugus ir keisk spalvas",f5:"Draugystė auga kasdien",f6:"Tikras žvaigždėtas dangus Timo teleskope",f7:"27 kalbos",shots:"Ekrano nuotraukos",soon:"Netrukus Google Play",privacy:"Privatumo politika",contact:"Kontaktai",lang:"Kalba"},
+it:{tag:"I tuoi amici IA — parla con loro a voce",intro:"Nova, Bip, Tim e Murka sono amici con cui puoi parlare davvero. Basta parlare: rispondono con la loro voce, si ricordano di te e sono sempre felici di vederti.",f1:"Parla a voce, come con un vero amico",f2:"Gratta una carta: chi c'è dentro?",f3:"Giocate insieme a calcio e basket",f4:"Vesti i tuoi amici e cambia i colori",f5:"L'amicizia cresce ogni giorno",f6:"Il vero cielo stellato nel telescopio di Tim",f7:"27 lingue",shots:"Screenshot",soon:"Presto su Google Play",privacy:"Informativa sulla privacy",contact:"Contatti",lang:"Lingua"},
+hi:{tag:"आपके AI दोस्त — उनसे आवाज़ में बात करें",intro:"नोवा, बीप, टिम और मुर्का ऐसे दोस्त हैं जिनसे सच में बात की जा सकती है। बस बोलिए — वे अपनी आवाज़ में जवाब देते हैं, आपको याद रखते हैं और हमेशा आपसे मिलकर ख़ुश होते हैं।",f1:"आवाज़ में बात करें — जैसे किसी असली दोस्त से",f2:"कार्ड खुरचें — अंदर कौन है?",f3:"साथ में फ़ुटबॉल और बास्केटबॉल खेलें",f4:"दोस्तों को सजाएँ और रंग बदलें",f5:"दोस्ती हर दिन बढ़ती है",f6:"टिम की दूरबीन में असली तारों भरा आसमान",f7:"27 भाषाएँ",shots:"स्क्रीनशॉट",soon:"जल्द ही Google Play पर",privacy:"गोपनीयता नीति",contact:"संपर्क",lang:"भाषा"},
+ko:{tag:"나의 AI 친구들 — 목소리로 대화해요",intro:"노바, 비프, 팀, 무르카는 진짜로 대화할 수 있는 친구예요. 말만 하면 자기 목소리로 대답하고, 당신을 기억하며, 언제나 반가워해요.",f1:"진짜 친구처럼 목소리로 대화해요",f2:"카드를 긁어 보세요 — 누가 있을까요?",f3:"함께 축구와 농구를 해요",f4:"친구들을 꾸미고 색을 바꿔요",f5:"우정이 매일 자라요",f6:"팀의 망원경으로 진짜 별하늘을",f7:"27개 언어",shots:"스크린샷",soon:"곧 Google Play에서 만나요",privacy:"개인정보 처리방침",contact:"문의",lang:"언어"},
+id:{tag:"Teman AI-mu — ngobrol dengan suara",intro:"Nova, Beep, Tim, dan Murka adalah teman yang benar-benar bisa diajak ngobrol. Cukup bicara — mereka menjawab dengan suara mereka sendiri, mengingatmu, dan selalu senang bertemu denganmu.",f1:"Ngobrol dengan suara — seperti dengan teman sungguhan",f2:"Gosok kartunya — siapa di dalamnya?",f3:"Main sepak bola dan basket bersama",f4:"Dandani temanmu dan ganti warnanya",f5:"Persahabatan tumbuh setiap hari",f6:"Langit berbintang asli di teleskop Tim",f7:"27 bahasa",shots:"Tangkapan layar",soon:"Segera di Google Play",privacy:"Kebijakan Privasi",contact:"Kontak",lang:"Bahasa"},
+vi:{tag:"Những người bạn AI của bạn — trò chuyện bằng giọng nói",intro:"Nova, Beep, Tim và Murka là những người bạn bạn có thể thật sự trò chuyện. Chỉ cần nói — họ trả lời bằng giọng của mình, nhớ bạn và luôn vui khi gặp bạn.",f1:"Trò chuyện bằng giọng nói — như với một người bạn thật",f2:"Cào thẻ — ai ở bên trong?",f3:"Cùng chơi bóng đá và bóng rổ",f4:"Thay đồ cho bạn bè và đổi màu",f5:"Tình bạn lớn lên mỗi ngày",f6:"Bầu trời sao thật qua kính thiên văn của Tim",f7:"27 ngôn ngữ",shots:"Ảnh chụp màn hình",soon:"Sắp có trên Google Play",privacy:"Chính sách quyền riêng tư",contact:"Liên hệ",lang:"Ngôn ngữ"},
+th:{tag:"เพื่อน AI ของคุณ — คุยด้วยเสียงได้เลย",intro:"โนวา บีป ทิม และมูร์กา คือเพื่อนที่คุยด้วยได้จริง แค่พูด — พวกเขาตอบด้วยเสียงของตัวเอง จำคุณได้ และดีใจทุกครั้งที่ได้เจอคุณ",f1:"คุยด้วยเสียง — เหมือนคุยกับเพื่อนจริง",f2:"ขูดการ์ด — ใครอยู่ข้างใน?",f3:"เล่นฟุตบอลและบาสเกตบอลด้วยกัน",f4:"แต่งตัวเพื่อนและเปลี่ยนสี",f5:"มิตรภาพเติบโตทุกวัน",f6:"ท้องฟ้าเต็มไปด้วยดาวจริงในกล้องโทรทรรศน์ของทิม",f7:"27 ภาษา",shots:"ภาพหน้าจอ",soon:"เร็ว ๆ นี้บน Google Play",privacy:"นโยบายความเป็นส่วนตัว",contact:"ติดต่อ",lang:"ภาษา"},
+ro:{tag:"Prietenii tăi cu IA — vorbește cu ei prin voce",intro:"Nova, Bip, Tim și Murka sunt prieteni cu care poți vorbi cu adevărat. Doar vorbește — îți răspund cu vocea lor, își amintesc de tine și se bucură mereu să te vadă.",f1:"Vorbește prin voce — ca cu un prieten adevărat",f2:"Răzuiește un card — cine e acolo?",f3:"Jucați împreună fotbal și baschet",f4:"Îmbracă-ți prietenii și schimbă culorile",f5:"Prietenia crește în fiecare zi",f6:"Cerul înstelat adevărat în telescopul lui Tim",f7:"27 de limbi",shots:"Capturi de ecran",soon:"În curând pe Google Play",privacy:"Politica de confidențialitate",contact:"Contact",lang:"Limba"},
+cs:{tag:"Tví přátelé s AI — mluv s nimi hlasem",intro:"Nova, Bíp, Tim a Murka jsou přátelé, se kterými si můžeš opravdu popovídat. Prostě mluv — odpoví vlastním hlasem, pamatují si tě a vždycky tě rádi vidí.",f1:"Mluv hlasem — jako se skutečným přítelem",f2:"Setři kartu — kdo je uvnitř?",f3:"Hrajte spolu fotbal a basketbal",f4:"Oblékej přátele a měň barvy",f5:"Přátelství roste každý den",f6:"Skutečná hvězdná obloha v Timově dalekohledu",f7:"27 jazyků",shots:"Snímky obrazovky",soon:"Brzy na Google Play",privacy:"Zásady ochrany osobních údajů",contact:"Kontakt",lang:"Jazyk"},
+hu:{tag:"MI-barátaid — beszélgess velük hanggal",intro:"Nova, Bíp, Tim és Murka olyan barátok, akikkel tényleg lehet beszélgetni. Csak szólalj meg — a saját hangjukon válaszolnak, emlékeznek rád, és mindig örülnek neked.",f1:"Beszélgess hanggal — mint egy igazi baráttal",f2:"Kapard le a kártyát — ki van alatta?",f3:"Fociazzatok és kosarazzatok együtt",f4:"Öltöztesd fel a barátaidat, és változtasd a színeket",f5:"A barátság minden nap nő",f6:"Az igazi csillagos ég Tim távcsövében",f7:"27 nyelv",shots:"Képernyőképek",soon:"Hamarosan a Google Playen",privacy:"Adatvédelmi szabályzat",contact:"Kapcsolat",lang:"Nyelv"},
+sv:{tag:"Dina AI-vänner — prata med dem med rösten",intro:"Nova, Beep, Tim och Murka är vänner du verkligen kan prata med. Prata bara — de svarar med egna röster, minns dig och blir alltid glada att se dig.",f1:"Prata med rösten — som med en riktig vän",f2:"Skrapa ett kort — vem finns där?",f3:"Spela fotboll och basket tillsammans",f4:"Klä upp dina vänner och byt färger",f5:"Vänskapen växer varje dag",f6:"Den riktiga stjärnhimlen i Tims teleskop",f7:"27 språk",shots:"Skärmbilder",soon:"Snart på Google Play",privacy:"Integritetspolicy",contact:"Kontakt",lang:"Språk"},
+nl:{tag:"Je AI-vrienden — praat met ze met je stem",intro:"Nova, Beep, Tim en Murka zijn vrienden met wie je echt kunt praten. Praat gewoon — ze antwoorden met hun eigen stem, onthouden je en zijn altijd blij je te zien.",f1:"Praat met je stem — zoals met een echte vriend",f2:"Kras een kaart — wie zit erin?",f3:"Speel samen voetbal en basketbal",f4:"Kleed je vrienden aan en verander kleuren",f5:"Jullie vriendschap groeit elke dag",f6:"De echte sterrenhemel in Tims telescoop",f7:"27 talen",shots:"Screenshots",soon:"Binnenkort op Google Play",privacy:"Privacybeleid",contact:"Contact",lang:"Taal"},
+el:{tag:"Οι φίλοι σου με ΤΝ — μίλα τους με τη φωνή σου",intro:"Η Νόβα, ο Μπιπ, ο Τιμ και η Μούρκα είναι φίλοι με τους οποίους μπορείς πραγματικά να μιλήσεις. Απλώς μίλα — απαντούν με τη δική τους φωνή, σε θυμούνται και χαίρονται πάντα να σε βλέπουν.",f1:"Μίλα με τη φωνή σου — όπως με έναν αληθινό φίλο",f2:"Ξύσε μια κάρτα — ποιος κρύβεται;",f3:"Παίξτε μαζί ποδόσφαιρο και μπάσκετ",f4:"Ντύσε τους φίλους σου και άλλαξε χρώματα",f5:"Η φιλία μεγαλώνει κάθε μέρα",f6:"Ο αληθινός έναστρος ουρανός στο τηλεσκόπιο του Τιμ",f7:"27 γλώσσες",shots:"Στιγμιότυπα οθόνης",soon:"Σύντομα στο Google Play",privacy:"Πολιτική απορρήτου",contact:"Επικοινωνία",lang:"Γλώσσα"},
+bg:{tag:"Твоите приятели с ИИ — говори с тях с глас",intro:"Нова, Бип, Тим и Мурка са приятели, с които наистина можеш да си говориш. Просто говори — отговарят със собствен глас, помнят те и винаги се радват да те видят.",f1:"Говори с глас — като с истински приятел",f2:"Изстържи карта — кой е вътре?",f3:"Играйте заедно футбол и баскетбол",f4:"Обличай приятелите си и сменяй цветовете",f5:"Приятелството расте всеки ден",f6:"Истинското звездно небе в телескопа на Тим",f7:"27 езика",shots:"Екранни снимки",soon:"Скоро в Google Play",privacy:"Политика за поверителност",contact:"Контакт",lang:"Език"}
+};
+const sel = document.getElementById("lang");
+for (const [code, name] of LANGS) { const o = document.createElement("option"); o.value = code; o.textContent = name; sel.appendChild(o); }
+function apply(code) {
+  const t = T[code] || T.en;
+  document.documentElement.lang = code;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (v) el.textContent = v; });
+  document.getElementById("privacy").href = "privacy.html#" + (code === "ru" || code === "et" ? code : "en");
+  sel.value = code;
+  try { localStorage.setItem("lang", code); } catch (e) {}
+}
+let start = null;
+try { start = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang"); } catch (e) {}
+if (!start) { for (const l of (navigator.languages || [navigator.language || "en"])) { const c = (l || "").slice(0, 2).toLowerCase(); if (T[c]) { start = c; break; } } }
+apply(T[start] ? start : "en");
+sel.addEventListener("change", () => apply(sel.value));
+</script>
+</body>
+</html>
